@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Hollow — a pocket gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-leaf" aria-hidden="true">&#127793;</span>
+      <div>
+        <h1>Verdant Hollow</h1>
+        <p class="tagline">a pocket gardening game</p>
+      </div>
+    </div>
+
+    <div id="calendar" aria-label="Season calendar">
+      <div class="cal-season"><span id="cal-season-icon">&#127804;</span> <span id="cal-season">Spring</span></div>
+      <div class="cal-days" id="cal-days"></div>
+      <div class="cal-meta"><span id="cal-day-label">Day 1 of 7</span> &middot; <span id="cal-weather">&#9728; Sunny</span></div>
+    </div>
+
+    <div class="top-right">
+      <div class="coins" title="Coins"><span aria-hidden="true">&#9679;</span> <span id="coins">40</span></div>
+      <button id="btn-end-day" class="btn primary" title="End the day (Space)">&#127769; End Day</button>
+      <button id="btn-sound" class="btn" title="Toggle sound">&#128266;</button>
+      <button id="btn-new" class="btn" title="Start a new garden">&#8635;</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="seed-panel" class="panel">
+      <h2>&#127793; Seed Pouch</h2>
+      <p class="panel-hint">Click a packet to pick it, then plant with the trowel. Keys 1&ndash;6.</p>
+      <div id="seed-list"></div>
+      <div class="toolbox">
+        <h2>&#129531; Tool Belt</h2>
+        <div id="tool-list"></div>
+        <p class="panel-hint">Right-click a plot to uproot it.</p>
+      </div>
+    </aside>
+
+    <section id="garden-wrap">
+      <canvas id="garden" width="760" height="560"></canvas>
+      <div id="statusbar">
+        <span id="status-tool">Trowel in hand</span>
+        <span id="status-hint">Click a bed to plant Sunpetal seeds.</span>
+        <span id="status-stats"></span>
+      </div>
+    </section>
+
+    <aside id="right-panel" class="panel">
+      <h2>&#129532; Harvest Basket</h2>
+      <div id="basket-list"></div>
+      <button id="btn-sell-all" class="btn primary wide">Sell all harvest</button>
+
+      <h2 class="panel-section">&#128722; Market Today</h2>
+      <div id="market-list"></div>
+
+      <h2 class="panel-section">&#128203; Market Order</h2>
+      <div id="order-box"></div>
+
+      <h2 class="panel-section">&#127942; Season Goal</h2>
+      <div id="goal-box"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="game-status" hidden>booting</div>
+<div id="modal" hidden>
+  <div class="modal-card">
+    <h2 id="modal-title"></h2>
+    <p id="modal-body"></p>
+    <div class="modal-buttons">
+      <button id="modal-primary" class="btn primary"></button>
+      <button id="modal-secondary" class="btn"></button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

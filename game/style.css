@@ -1,0 +1,148 @@
+/* Verdant Hollow — layout and palette. Warm cream paper, leaf greens, soil browns. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #f3ead3;
+  color: #2e3d24;
+  overflow: hidden;
+}
+#app { width: 1280px; margin: 0 auto; height: 760px; display: flex; flex-direction: column; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 6px 14px;
+  background: linear-gradient(#5d8a48, #4c7a3a);
+  color: #f6f2df; border-bottom: 4px solid #3a5f2c;
+  border-radius: 0 0 12px 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 230px; }
+.brand-leaf { font-size: 34px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.3)); }
+.brand h1 { font-size: 26px; letter-spacing: .5px; line-height: 1; }
+.tagline { font-size: 12px; opacity: .85; font-style: italic; }
+#calendar {
+  background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35);
+  border-radius: 10px; padding: 4px 14px 6px; text-align: center; min-width: 330px;
+}
+.cal-season { font-size: 17px; font-weight: bold; }
+.cal-days { display: flex; gap: 5px; justify-content: center; margin: 3px 0 2px; }
+.cal-day {
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: bold;
+  background: rgba(255,255,255,.22); color: #eef3df;
+}
+.cal-day.done { background: #d9a441; color: #4a3410; }
+.cal-day.today { background: #fff6c9; color: #3a5f2c; outline: 2px solid #ffd94d; }
+.cal-meta { font-size: 12px; opacity: .95; }
+.top-right { display: flex; align-items: center; gap: 8px; min-width: 300px; justify-content: flex-end; }
+.coins {
+  background: #fff6c9; color: #6b4d00; font-weight: bold; font-size: 19px;
+  padding: 6px 12px; border-radius: 20px; border: 2px solid #d9a441;
+}
+.coins span:first-child { color: #d9a441; }
+.btn {
+  font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer;
+  background: #fdf8e7; color: #3a5f2c; border: 2px solid #3a5f2c; border-radius: 8px;
+  padding: 7px 12px;
+}
+.btn:hover { background: #fff6c9; }
+.btn.primary { background: #ffb62e; color: #4a3410; border-color: #8a5f00; }
+.btn.primary:hover { background: #ffc95e; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.wide { width: 100%; margin-top: 4px; }
+
+/* ---------- layout ---------- */
+#layout { flex: 1; display: flex; gap: 10px; padding: 8px 8px 6px; min-height: 0; }
+.panel {
+  background: #fdf8e7; border: 2px solid #c9b98a; border-radius: 12px;
+  padding: 8px 10px; overflow-y: auto;
+}
+#seed-panel { width: 232px; flex: none; }
+#right-panel { width: 252px; flex: none; }
+.panel h2 { font-size: 15px; margin-bottom: 4px; color: #3a5f2c; }
+.panel-section { margin-top: 10px; }
+.panel-hint { font-size: 12px; color: #6b7a52; margin-bottom: 6px; line-height: 1.3; }
+
+/* ---------- seed packets ---------- */
+.seed-row {
+  display: flex; align-items: center; gap: 6px; padding: 4px 6px; margin-bottom: 5px;
+  border: 2px solid #d8cba4; border-radius: 10px; cursor: pointer; background: #fffdf4;
+}
+.seed-row:hover { border-color: #5d8a48; }
+.seed-row.selected { border-color: #3a5f2c; background: #eef6d8; box-shadow: 0 0 0 2px #9dc184; }
+.seed-swatch { width: 30px; height: 30px; border-radius: 8px; flex: none; border: 2px solid rgba(0,0,0,.18); }
+.seed-info { flex: 1; min-width: 0; line-height: 1.25; }
+.seed-name-line { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.seed-name { font-weight: bold; font-size: 13px; }
+.seed-meta { font-size: 10.5px; color: #6b7a52; line-height: 1.25; }
+.seed-count { font-weight: bold; font-size: 13px; background: #eef6d8; border-radius: 8px; padding: 1px 6px; }
+.seed-buy {
+  font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;
+  background: #5d8a48; color: #fff; border: none; border-radius: 6px; padding: 4px 5px;
+}
+.seed-buy:disabled { opacity: .4; cursor: default; }
+
+/* ---------- tool belt ---------- */
+.toolbox { margin-top: 10px; border-top: 2px dashed #c9b98a; padding-top: 8px; }
+.tool-row {
+  display: flex; align-items: center; gap: 8px; padding: 4px 6px; margin-bottom: 5px;
+  border: 2px solid #d8cba4; border-radius: 10px; cursor: pointer; background: #fffdf4;
+}
+.tool-row:hover { border-color: #5d8a48; }
+.tool-row.selected { border-color: #3a5f2c; background: #eef6d8; box-shadow: 0 0 0 2px #9dc184; }
+.tool-icon { font-size: 20px; width: 28px; text-align: center; }
+.tool-name { font-weight: bold; font-size: 13px; }
+.tool-key { font-size: 11px; color: #6b7a52; }
+
+/* ---------- garden canvas ---------- */
+#garden-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#garden {
+  width: 760px; height: 560px; border-radius: 12px; border: 3px solid #3a5f2c;
+  background: #a8c686; cursor: crosshair; display: block;
+}
+#statusbar {
+  display: flex; justify-content: space-between; gap: 12px; margin-top: 6px;
+  background: #fdf8e7; border: 2px solid #c9b98a; border-radius: 8px;
+  padding: 6px 12px; font-size: 13px;
+}
+#status-tool { font-weight: bold; color: #3a5f2c; }
+#status-stats { color: #6b7a52; }
+
+/* ---------- basket / market / order ---------- */
+.basket-row, .market-row {
+  display: flex; align-items: center; gap: 8px; padding: 2px 6px;
+  border-bottom: 1px dashed #d8cba4; font-size: 12px;
+}
+.basket-row .dot, .market-row .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1px solid rgba(0,0,0,.2); }
+.basket-row .name, .market-row .name { flex: 1; font-weight: bold; white-space: nowrap; }
+.basket-row .count { font-weight: bold; }
+.sell-one {
+  font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;
+  background: #ffb62e; color: #4a3410; border: 1px solid #8a5f00; border-radius: 6px; padding: 3px 7px;
+}
+.empty-note { font-size: 12px; color: #8a9678; font-style: italic; padding: 4px 2px; }
+.market-price { font-weight: bold; color: #3a5f2c; }
+.market-price .up { color: #2e7d32; }
+.market-price .down { color: #b23b2e; }
+#order-box, #goal-box {
+  background: #fffdf4; border: 2px solid #d8cba4; border-radius: 10px; padding: 6px 8px;
+  font-size: 12.5px; line-height: 1.4;
+}
+#order-box.done { border-color: #5d8a48; background: #eef6d8; }
+.order-progress { font-weight: bold; }
+.order-reward { color: #8a5f00; font-weight: bold; }
+
+/* ---------- modal ---------- */
+#modal {
+  position: fixed; inset: 0; background: rgba(30,45,20,.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#modal[hidden] { display: none; }
+.modal-card {
+  background: #fdf8e7; border: 3px solid #3a5f2c; border-radius: 14px;
+  padding: 22px 26px; max-width: 460px; text-align: center;
+}
+.modal-card h2 { margin-bottom: 8px; color: #3a5f2c; }
+.modal-card p { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+.modal-buttons { display: flex; gap: 10px; justify-content: center; }
